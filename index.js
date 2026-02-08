@@ -12,8 +12,10 @@ const app = express();
 
 // ✅ Middleware
 app.use(cors({
-  origin: "*", // later you can restrict to Netlify URL
+  origin: "https://expense-tracker-frontend-pse8.onrender.com",
+  credentials: true,
 }));
+
 app.use(express.json());
 
 // ✅ Routes

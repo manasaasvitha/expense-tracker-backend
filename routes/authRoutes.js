@@ -96,10 +96,13 @@ router.post("/forgot-password", async (req, res) => {
     user.resetTokenExpiry = Date.now() + 15 * 60 * 1000; // 15 minutes
     await user.save();
 
+    const frontendURL = process.env.FRONTEND_URL || "https://expense-tracker-frontend-pse8.onrender.com";;
+
     res.json({
       message: "Reset link generated",
-      resetLink: `http://localhost:5173/reset-password/${resetToken}`,
+      resetLink: `${frontendURL}/reset-password/${resetToken}`,
     });
+
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Forgot password failed" });
